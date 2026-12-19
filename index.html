@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b1e">
+  <title>STARFALL — Catch the light</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Starfall home"><span class="brand-mark">✳</span><span>STARFALL</span></a>
+      <div class="top-note"><span class="live-dot"></span> A LITTLE ARCADE IN THE COSMOS</div>
+      <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound"><span class="sound-icon">♫</span><span id="soundLabel">SOUND ON</span></button>
+    </header>
+    <section class="stage-wrap" aria-label="Starfall game">
+      <div class="hud"><div class="hud-score"><small>YOUR SCORE</small><strong id="score">0000</strong></div><div class="hud-center"><span class="level-pill" id="level">SECTOR 01</span><span class="combo" id="combo"></span></div><div class="hud-lives" id="lives" aria-label="3 lives">♥ <i>♥</i> <i>♥</i></div></div>
+      <div class="shop-bar"><span class="coin-bank">✦ <b id="coins">0</b> COINS</span><span class="rocket-bank" id="rocketBank">🚀 <b id="rocketCount">0</b></span><span class="shield-bank" id="shieldBank">SHIELD: 0</span><span class="boost-status" id="boostStatus"></span><span class="laser-status" id="laserStatus">LASER: SHOP</span><button class="shop-button" id="shopToggle">✳ SHIP SHOP</button></div>
+      <div class="canvas-frame" id="canvasFrame"><canvas id="game" aria-label="Pilot a rocket ship with mouse, touch or keyboard; collect stars, shoot asteroids and dodge enemy fire."></canvas>
+        <div class="overlay" id="overlay"><div class="intro-card"><div class="orbit-logo"><span>✦</span><i></i><b></b></div><p class="eyebrow">A COSMIC CATCHER</p><h1>Catch the<br><em>light.</em></h1><p class="intro-copy">The sky is raining wishes. Catch the falling stars, blast the asteroids, and see how long your little galaxy can shine. Score 500 stardust to earn a homing missile.</p><div class="instructions"><span>W A S D</span> MOVE <b>·</b> <span>SPACE</span> BLASTER</div><button class="play-button" id="play"><span>START PLAYING</span><b>↗</b></button><small class="quiet">F LASER · R LOCKED MISSILE · SHIFT DASH</small></div><div class="overlay-spark spark-a">✦</div><div class="overlay-spark spark-b">✧</div></div>
+        <div class="toast" id="toast"></div>
+      </div>
+      <footer class="game-footer"><span><b class="keycap">W A S D</b> MOVE <span class="footer-sep">/</span> <b class="keycap">SPACE</b> FIRE <span class="footer-sep">/</span> <b class="keycap">F</b> LASER <span class="footer-sep">/</span> <b class="keycap">R</b> MISSILE <span class="footer-sep">/</span> <b class="keycap">SHIFT</b> DASH <span class="footer-sep">/</span> <b class="keycap">E</b> SHIELD</span><span class="made-note">MADE OF STARDUST <b>✳</b></span></footer>
+      <div class="touch-actions"><button id="touchLaser">PRISM LASER</button><button id="touchMissile">LOCK &amp; FIRE <b id="touchMissileCount">0</b></button></div>
+    </section>
+    <footer class="page-bottom"><span>ONE MORE LITTLE UNIVERSE</span><span>✦</span><span>TAKE YOUR TIME. THE STARS AREN'T GOING ANYWHERE.</span></footer>
+  </main>
+  <div class="shop-backdrop" id="shopPanel" aria-hidden="true"><section class="shop-card" role="dialog" aria-modal="true" aria-labelledby="shopTitle"><button class="shop-close" id="shopClose" aria-label="Close shop">×</button><p class="eyebrow">THE ORBITAL OUTFITTER</p><h2 id="shopTitle">Ship shop<span>✳</span></h2><p class="shop-intro">Trade your saved stardust for a better shot at the next sector.</p><div class="shop-wallet">YOUR SAVED COINS <b>✦ <span id="shopCoins">0</span></b></div><div class="shop-items"><article class="shop-item"><div class="item-icon">⌁</div><div><h3>Prism laser <small>PREMIUM</small></h3><p>Manual piercing beam. Press F to fire; reloads between shots.</p></div><button data-buy="laser" data-cost="180">180 ✦</button></article><article class="shop-item"><div class="item-icon">◉</div><div><h3>Shield charge</h3><p>Block one hit. Press E to activate.</p></div><button data-buy="shield" data-cost="20">20 ✦</button></article><article class="shop-item"><div class="item-icon">ϟ</div><div><h3>Rapid blaster</h3><p>Permanent upgrade. Fire 30% faster.</p></div><button data-buy="rapid" data-cost="60">60 ✦</button></article><article class="shop-item"><div class="item-icon">✧</div><div><h3>Star magnet · 25 sec</h3><p>Pull nearby stars toward your ship.</p></div><button data-buy="magnet" data-cost="35">35 ✦</button></article><article class="shop-item"><div class="item-icon">2×</div><div><h3>Double stardust · 20 sec</h3><p>Earn twice the score and rocket progress.</p></div><button data-buy="double" data-cost="40">40 ✦</button></article><article class="shop-item"><div class="item-icon">♥</div><div><h3>Extra life</h3><p>Start your next run with four lives.</p></div><button data-buy="life" data-cost="45">45 ✦</button></article></div><p class="shop-footnote">COINS AND UPGRADES SAVE AUTOMATICALLY ON THIS DEVICE</p></section></div>
+  <script src="game.js"></script>
+</body>
+</html>
